@@ -11,3 +11,47 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum Role {
+  PATIENT
+  DOCTOR
+}
+
+enum AppointmentStatus {
+  BOOKED
+  CANCELLED
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  name         String
+  email        String        @unique
+  passwordHash String
+  role         Role          @default(PATIENT)
+  
+  doctor       Doctor?
+  
+  appointments Appointment[] @relation("PatientAppointments")
+}
+
+model Doctor {
+  id           Int           @id @default(autoincrement())
+  specialty    String
+  
+  userId       Int           @unique
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  appointments Appointment[] @relation("DoctorAppointments")
+}
+
+model Appointment {
+  id        Int               @id @default(autoincrement())
+  startTime DateTime
+  status    AppointmentStatus @default(BOOKED)
+
+  patientId Int
+  patient   User              @relation("PatientAppointments", fields: [patientId], references: [id], onDelete: Restrict)
+
+  doctorId  Int
+  doctor    Doctor            @relation("DoctorAppointments", fields: [doctorId], references: [id], onDelete: Restrict)
+}
