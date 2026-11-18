@@ -15,6 +15,8 @@ export const loginSchema = z.object({
     })
 });
 
+export type RegisterInput = z.infer<typeof registerSchema>['body'];
+export type loginInput = z.infer<typeof loginSchema>['body'];
 
 
 
