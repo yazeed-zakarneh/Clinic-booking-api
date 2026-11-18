@@ -5,6 +5,12 @@ import type { IUserRepository } from "../Interfaces/IUserRepository.ts"
 
 export class PrismaUserRepository implements IUserRepository{
 
+    async findById(id: number): Promise<User | null> {
+        return db.user.findUnique({
+            where: {id}
+        });
+    }
+
     async findByEmail(email: string): Promise<User | null> {
         return db.user.findUnique({
             where: {email}
