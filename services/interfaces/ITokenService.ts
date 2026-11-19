@@ -1,4 +1,6 @@
+import type { TokenPayload } from "../../types/TokenPayload.ts";
 
 export interface ITokenService{
-    generate(payload: {userId: number; role: "PATIENT" | "DOCTOR";}): string;
+    generate(payload: TokenPayload): string;
+    verify(token: string): TokenPayload;
 }
