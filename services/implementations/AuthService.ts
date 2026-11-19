@@ -21,26 +21,20 @@ export class AuthService implements IAuthService{
             throw new Error("EMAIL_ALREADY_EXISTS");
 
         const passwordHash = await this.passwordHasher.hash(data.password);
-        try{
-            const user = await this.userRepository.create({
-                name: data.name,
-                email: data.email,
-                passwordHash: passwordHash,
-                role: "PATIENT"
-            });
+        
+        const user = await this.userRepository.create({
+            name: data.name,
+            email: data.email,
+            passwordHash: passwordHash,
+            role: "PATIENT"
+        });
 
-            return {
+        return {
             id: user.id,
             name: user.name,
             email: user.email,
             role: user.role
-            };
-        }catch(error: any){
-            if(error.code === "P2002")
-                throw new Error("EMAIL_IS_EXISTS");
-            throw error;
-        }
-
+        };
         
     }
 
