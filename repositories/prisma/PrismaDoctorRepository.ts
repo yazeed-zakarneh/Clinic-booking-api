@@ -7,19 +7,16 @@ export class PrismaDoctorRepositroy implements IDoctorRepository{
     async findById(id: number): Promise<Doctor | null> {
         return db.doctor.findUnique({where: {id}});
     }
-    async findAll(specialty? : string): Promise<Doctor[]> {
-        return db.doctor.findMany({
+    async findAll(specialty? : string) {
+        return await db.doctor.findMany({
             where: specialty? {specialty: specialty} : {},
             include: {
                 user:{
                     select:{
-                        id: true,
                         name: true,
-                        email: true,
                     }
                 }
             }
-            
         });
     }
     async create(data: { userId: number; specialty: string }): Promise<Doctor> {
