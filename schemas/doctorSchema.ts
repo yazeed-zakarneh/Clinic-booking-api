@@ -23,3 +23,9 @@ export const doctorFreeSlotsSchema = z.object({
         return !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(val);}, "Invalid calendar date")
     })
 })
+
+export type DoctorOutput = {
+    id: number,
+    name: string,
+    specialty: string
+}
