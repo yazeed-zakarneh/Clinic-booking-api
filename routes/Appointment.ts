@@ -4,6 +4,7 @@ import { authenticate } from "../middlewares/authenticate.ts";
 import type { ITokenService } from "../services/interfaces/ITokenService.ts";
 import { bookAppointmentSchema } from "../schemas/appointmentSchema.ts";
 import { validate } from "../middlewares/validate.ts";
+import { idSchema } from "../schemas/doctorSchema.ts";
 
 
 export const createAppointmentRoutes = (appointmentController: AppointmentController, tokenService: ITokenService) => {
@@ -11,4 +12,5 @@ export const createAppointmentRoutes = (appointmentController: AppointmentContro
 
     router.post("/",authenticate(tokenService),validate(bookAppointmentSchema),appointmentController.bookAppointment);
     router.get("/patient",authenticate(tokenService),appointmentController.getPatientAppointments);
+    router.patch("/:id/cancel",authenticate(tokenService),validate(idSchema),appointmentController.cancelAppointment);
 }
