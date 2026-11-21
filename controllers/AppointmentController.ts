@@ -31,4 +31,18 @@ export class AppointmentController{
             res.status(500).json({error: "Internal server error"});
         }
     }
+    
+    cancelAppointment = async (req: Request, res: Response) => {
+        const patientId = res.locals.user.userId;
+        const appointmentId = res.locals.validated.params.id;
+
+        try{
+            const appointment = await this.appointmentService.cancelAppointment(appointmentId,patientId);
+            res.status(200).json(appointment);
+        }catch(error: any){
+            if(error.message === "APPOINTMENT_NOT_FOUND")
+                return res.status(404).json({error: "Appointment not found"});
+            res.status(500).json({error: "Internal server error"});
+        }
+    }
 }
