@@ -49,4 +49,8 @@ export class AppointmentService implements IAppointmentService{
         return freeSlots;
     }
 
+    async getPatientAppointments(patientId: number): Promise<Appointment[]> {
+        return this.appointmentRepository.findByPatientId(patientId);
+    }
+
 }
