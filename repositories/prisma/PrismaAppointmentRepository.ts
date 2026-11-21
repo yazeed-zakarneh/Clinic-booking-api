@@ -22,6 +22,19 @@ export class AppopintmentRepository implements IAppointmentRepository{
         });
     }
 
+    async findBookedAppointmentsByDoctorAndDate(doctorId: number, startOfDay: Date, endOfDay: Date): Promise<Appointment[]> {
+        return db.appointment.findMany({
+            where: {
+                doctorId,
+                startTime: {
+                    gte: startOfDay,
+                    ls: endOfDay
+                },
+                status: "BOOKED",
+            }
+        })
+    }
+
     async create(data: { patientId: number; doctorId: number; startTime: Date; }): Promise<Appointment> {
         return db.appointment.create({data});
     }
