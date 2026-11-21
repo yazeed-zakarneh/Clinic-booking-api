@@ -53,4 +53,12 @@ export class AppointmentService implements IAppointmentService{
         return this.appointmentRepository.findByPatientId(patientId);
     }
 
+    async cancelAppointment(appointmentId: number, patientId: number): Promise<Appointment> {
+        const appointment = await this.appointmentRepository.findById(appointmentId);
+        if(!appointment || appointment.patientId != patientId)
+            throw new Error("APPOINTMENT_NOT_FOUND");
+        
+        return this.appointmentRepository.cancel(appointmentId);
+    }
+
 }
