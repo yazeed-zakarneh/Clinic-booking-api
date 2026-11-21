@@ -10,4 +10,5 @@ export const createAppointmentRoutes = (appointmentController: AppointmentContro
     const router = express.Router();
 
     router.post("/",authenticate(tokenService),validate(bookAppointmentSchema),appointmentController.bookAppointment);
+    router.get("/patient",authenticate(tokenService),appointmentController.getPatientAppointments);
 }
