@@ -1,10 +1,11 @@
+import type { IAppointmentService } from "../services/interfaces/IAppointmentService.ts";
 import type { IDoctorService } from "../services/interfaces/IDoctorService.ts";
 import type {Request, Response} from "express";
 
 
 export class DoctorController{
 
-    constructor(private doctorService: IDoctorService){}
+    constructor(private doctorService: IDoctorService, private appointmentService: IAppointmentService){}
 
     getDoctors = async (req: Request, res: Response) => {
         const specialty: string = res.locals.validated.query.specialty;
@@ -15,5 +16,20 @@ export class DoctorController{
         } catch{
             res.status(500).json({error: "Internal server error"});
         }
+    }
+
+    getFreeSlots = async (req: Request, res: Response) => {
+        const doctorId: number = Number(res.locals.validated.params.id);
+        const date: string = res.locals.validated.query.date;
+
+        try{
+            const slots = await this.appointmentService.getFreeSlots(doctorId, date);
+            res.status(200).json(slots);
+        }catch(error: any){
+            if(error.message === "CANNOT_GET_PAST_FREE_SLOTS")
+                return res.status(400).json({error: "Cannot get free slots for date in past"});
+            res.status(500).json({error: "Internal server error"});
+        }
+
     }
 }
