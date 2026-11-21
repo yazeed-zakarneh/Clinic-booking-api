@@ -1,10 +1,26 @@
+import type { Appointment } from "../../generated/prisma/browser.ts";
 import type { IAppointmentRepository } from "../../repositories/Interfaces/IAppointmentRepository.ts";
+import type { IDoctorRepository } from "../../repositories/Interfaces/IDoctorRepository.ts";
 import type { IAppointmentService } from "../interfaces/IAppointmentService.ts";
 
 
 export class AppointmentService implements IAppointmentService{
 
-    constructor(private appointmentRepository: IAppointmentRepository){}
+    constructor(private appointmentRepository: IAppointmentRepository, private doctorRepository: IDoctorRepository){}
+
+    async bookAppointment(patientId: number, doctorId: number, startTime: Date): Promise<Appointment> {
+        const doctor = await this.doctorRepository.findById(doctorId);
+        if(!doctor)
+            throw new Error("DOCTOR_NOT_FOUND");
+
+        const existingAppointment = await this.appointmentRepository.findByDoctorAndStartTime(doctorId, startTime);
+        if(existingAppointment)
+            throw new Error("APPOINTMENT_ALREADY_BOOKED");
+
+        const appointment = this.appointmentRepository.create({patientId, doctorId, startTime});
+
+        return appointment;
+    }
 
     async getFreeSlots(doctorId: number, date: string): Promise<Date[]> {
 
