@@ -14,4 +14,6 @@ export const createAppointmentRoutes = (appointmentController: AppointmentContro
     router.get("/patient",authenticate(tokenService),appointmentController.getPatientAppointments);
     router.patch("/:id/cancel",authenticate(tokenService),validate(idSchema),appointmentController.cancelAppointment);
     router.get("/doctor", authenticate(tokenService),validate(doctorAppointmentsSchema),validate(idSchema),appointmentController.getDoctorAppointments);
+    
+    return router;
 }

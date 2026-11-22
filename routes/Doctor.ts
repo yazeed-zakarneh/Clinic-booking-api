@@ -8,4 +8,6 @@ export const createDoctorRoutes = (doctorController: DoctorController) => {
 
     router.get("/", validate(doctorFilterSchema),doctorController.getDoctors);
     router.get("/:id/free-slots/", validate(doctorFreeSlotsSchema), doctorController.getFreeSlots);
+
+    return router;
 }
