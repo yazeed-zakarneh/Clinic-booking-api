@@ -45,4 +45,16 @@ export class AppointmentController{
             res.status(500).json({error: "Internal server error"});
         }
     }
+
+    getDoctorAppointments = async (req: Request, res: Response) => {
+        const doctorId = res.locals.user.userId;
+        const date = res.locals.validated.query.date;
+
+        try{
+            const appointments = await  this.appointmentService.getDoctorAppointments(doctorId, date);
+            res.status(200).json(appointments);
+        }catch{
+            res.status(500).json({error: "Internal server error"});
+        }
+    }
 }
