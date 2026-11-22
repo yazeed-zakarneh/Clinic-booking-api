@@ -61,4 +61,19 @@ export class AppointmentService implements IAppointmentService{
         return this.appointmentRepository.cancel(appointmentId);
     }
 
+    async getDoctorAppointments(doctorId: number, date?: string): Promise<Appointment[]> {
+        
+        let appointmentDate = new Date();
+
+        if(date)
+            appointmentDate = new Date(date);
+        
+        const startOfDay = new Date(appointmentDate);
+        startOfDay.setHours(9,0,0,0);
+        const endOfDay = new Date(appointmentDate);
+        endOfDay.setHours(17,0,0,0);
+
+        return await this.appointmentRepository.findBookedAppointmentsByDoctorAndDate(doctorId, startOfDay, endOfDay);
+    }
+
 }
