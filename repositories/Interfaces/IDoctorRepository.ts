@@ -6,6 +6,4 @@ export interface IDoctorRepository{
     findById(id: number): Promise<Doctor | null>;
 
     findAll(specialty? : string): Promise<DoctorOutput[]>;
-
-    create(data: {userId: number, specialty: string}): Promise<Doctor>;
 }
