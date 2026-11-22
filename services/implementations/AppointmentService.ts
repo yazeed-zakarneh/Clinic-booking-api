@@ -59,6 +59,9 @@ export class AppointmentService implements IAppointmentService{
         const appointment = await this.appointmentRepository.findById(appointmentId);
         if(!appointment || appointment.patientId != patientId)
             throw new Error("APPOINTMENT_NOT_FOUND");
+        const now = new Date;
+        if(appointment.startTime <= now)
+            throw new Error("CANNOT_CANCEL_PAST_APPOINTMENT");
         
         return this.appointmentRepository.cancel(appointmentId);
     }
