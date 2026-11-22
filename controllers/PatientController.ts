@@ -7,7 +7,7 @@ export class PatientController{
     constructor(private patientService: IPatientService){}
 
     getPatientProfile = async (req: Request, res: Response) => {
-        const id: number = Number(res.locals.validated.params.id);
+        const id: number = res.locals.user.userId;
         
         try{
             const patient = await this.patientService.getProfile(id);
