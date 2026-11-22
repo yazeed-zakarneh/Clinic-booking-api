@@ -24,8 +24,10 @@ export class AppointmentService implements IAppointmentService{
 
     async getFreeSlots(doctorId: number, date: string): Promise<Date[]> {
 
-        const requestedDate = new Date(date).setHours(0,0,0,0);
-        const today = new Date().setHours(0,0,0,0);
+        const requestedDate = new Date(date);
+        requestedDate.setHours(0,0,0,0);
+        const today = new Date();
+        today.setHours(0,0,0,0);
 
         if (requestedDate < today)
             throw new Error("CANNOT_GET_PAST_FREE_SLOTS");
