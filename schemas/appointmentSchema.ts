@@ -14,7 +14,12 @@ export const bookAppointmentSchema = z.object({
         startTime: z.coerce.date()
             .refine((date)=>  date > new Date(), { message: "Cannot book an appointment in the past"})
             .refine((date) => date.getUTCSeconds() === 0 && date.getUTCMilliseconds() === 0 && date.getUTCMinutes() % 30 === 0,
-            { message: "Start time must align with a 30-minute slot"}),
+            { message: "Start time must align with a 30-minute slot"})
+            .refine((date) => (date.getUTCHours() >= 9) && (date.getUTCHours() < 16),
+            { message: "Appointment must be within working hours" })
+            .refine((date) => date.getUTCDay() >= 0 && date.getUTCDay() <= 4,
+            { message: "Appointments are only available Sunday through Thursday" }
+)
     })
 });
 

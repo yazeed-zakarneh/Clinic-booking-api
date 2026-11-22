@@ -54,4 +54,6 @@ model Appointment {
 
   doctorId  Int
   doctor    Doctor            @relation("DoctorAppointments", fields: [doctorId], references: [id], onDelete: Restrict)
+
+  @@index([doctorId, startTime])
 }

@@ -35,6 +35,10 @@ export class AppopintmentRepository implements IAppointmentRepository{
         })
     }
 
+    async findByPatientId(patientId: number): Promise<Appointment[]> {
+        return db.appointment.findMany({where: {patientId}});
+    }
+
     async create(data: { patientId: number; doctorId: number; startTime: Date; }): Promise<Appointment> {
         return db.appointment.create({data});
     }

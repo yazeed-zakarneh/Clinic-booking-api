@@ -9,6 +9,8 @@ export interface IAppointmentRepository{
 
     findBookedAppointmentsByDoctorAndDate(doctorId: number, startOfDay: Date, endOfDay: Date): Promise<Appointment[]>;
 
+    findByPatientId(patientId: number): Promise<Appointment[]>;
+
     create(data: {patientId: number, doctorId: number, startTime: Date}): Promise<Appointment>;
 
     cancel(id: number): Promise<Appointment>;

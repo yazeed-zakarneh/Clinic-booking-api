@@ -19,8 +19,5 @@ export class PrismaDoctorRepositroy implements IDoctorRepository{
             }
         });
     }
-    async create(data: { userId: number; specialty: string }): Promise<Doctor> {
-        return db.doctor.create({data: data});
-    }
     
 }
