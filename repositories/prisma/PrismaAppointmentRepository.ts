@@ -28,7 +28,7 @@ export class AppopintmentRepository implements IAppointmentRepository{
                 doctorId,
                 startTime: {
                     gte: startOfDay,
-                    ls: endOfDay
+                    lt: endOfDay
                 },
                 status: "BOOKED",
             }

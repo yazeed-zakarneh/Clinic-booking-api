@@ -1,13 +1,5 @@
 import {z} from "zod";
 
-export const createAppointmentSchema = z.object({
-    body: z.object({
-        doctorId: z.number().int().positive("Invalid doctor ID"),
-        startTime: z.coerce.date()
-            .refine((date) => date > new Date(), {message: "Appointment start time must be in the future"}),
-    })
-});
-
 export const bookAppointmentSchema = z.object({
     body: z.object({
         doctorId: z.coerce.number().int().positive("Invalid id"),
