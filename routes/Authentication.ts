@@ -8,4 +8,6 @@ export const createAuthRoutes = (authController: AuthController) => {
 
     router.post("/register",validate(registerSchema),authController.register);
     router.post("/login", validate(loginSchema),authController.login);
+
+    return router;
 }

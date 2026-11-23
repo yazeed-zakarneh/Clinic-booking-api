@@ -7,4 +7,6 @@ export const createPatientRoutes = (patientController: PatientController, tokenS
     const router = express.Router();
 
     router.get("/", authenticate(tokenService),patientController.getPatientProfile);
+
+    return router;
 }

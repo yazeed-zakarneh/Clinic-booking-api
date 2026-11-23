@@ -42,6 +42,8 @@ export class AppointmentController{
         }catch(error: any){
             if(error.message === "APPOINTMENT_NOT_FOUND")
                 return res.status(404).json({error: "Appointment not found"});
+            if(error.message === "CANNOT_CANCEL_PAST_APPOINTMENT")
+                return res.status(409).json({error: "Cannot cancel past appointment"});
             res.status(500).json({error: "Internal server error"});
         }
     }

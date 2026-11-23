@@ -28,6 +28,8 @@ export class DoctorController{
         }catch(error: any){
             if(error.message === "CANNOT_GET_PAST_FREE_SLOTS")
                 return res.status(400).json({error: "Cannot get free slots for date in past"});
+            if(error.message === "DOCTOR_NOT_FOUND")
+                return res.status(404).json({error: "Doctor not found"});
             res.status(500).json({error: "Internal server error"});
         }
 

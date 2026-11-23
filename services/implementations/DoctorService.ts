@@ -10,7 +10,7 @@ export class DoctorService implements IDoctorService{
 
         const formattedDoctors = doctors.map(doctor =>({
             id: doctor.id,
-            name: doctor.name,
+            name: doctor.user.name,
             specialty: doctor.specialty
         }));
         
